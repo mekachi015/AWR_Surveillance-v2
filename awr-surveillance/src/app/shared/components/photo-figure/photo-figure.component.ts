@@ -29,6 +29,10 @@ import { MediaItem } from '../../../core/models/media-item.model';
       background: linear-gradient(180deg, transparent, rgba(10, 31, 68, 0.9));
       color: #fff; font-size: 0.92rem; font-weight: 700; line-height: 1.35;
     }
+
+    @media (max-width: 600px) {
+      figcaption { display: none; }
+    }
   `,
 })
 export class PhotoFigureComponent {
