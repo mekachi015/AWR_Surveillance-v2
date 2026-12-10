@@ -1,0 +1,53 @@
+<app-hero-split
+  heading="Our Services"
+  description="Advanced monitoring. Stronger community safety."
+  [accentBar]="true"
+  size="compact"
+  [imageUrl]="media.servicesHero.src"
+  [imageAlt]="media.servicesHero.alt"
+  [imageWidth]="media.servicesHero.width"
+  [imageHeight]="media.servicesHero.height"
+  [imagePosition]="media.servicesHero.position ?? 'center'"
+/>
+
+<section class="grid-section">
+  <div class="container">
+    <h2 class="visually-hidden">What we offer</h2>
+    <ul class="grid">
+      @for (service of services; track service.id) {
+        <li>
+          <app-icon-tile [label]="service.title" [icon]="service.icon" [plateText]="service.plateText ?? null" />
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container process__grid">
+    <div class="process__content">
+      <div class="block">
+        <app-section-heading
+          title="How We Handle Incidents"
+          subtitle="Our control room ensures a fast and coordinated response:"
+          size="sm"
+        />
+        <app-step-list [steps]="incidentSteps" />
+      </div>
+
+      <div class="block">
+        <app-section-heading title="Our Partnerships" subtitle="We work closely with:" size="sm" />
+        <app-check-list [items]="partnerships" [columns]="2" size="sm" />
+      </div>
+    </div>
+
+    <app-photo-figure
+      class="process__photo"
+      [media]="media.partnership"
+      caption="Working hand in hand with our partners"
+      minHeight="18rem"
+    />
+  </div>
+</section>
+
+<app-footer variant="statement" tagline="AWR Community Surveillance – Working together for a safer Randfontein" />

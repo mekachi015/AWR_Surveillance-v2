@@ -1,0 +1,42 @@
+<section class="hero" [class.hero--compact]="size() === 'compact'">
+  <div class="hero__media">
+    <img
+      class="hero__image"
+      [src]="imageUrl()"
+      [alt]="imageAlt()"
+      [attr.width]="imageWidth()"
+      [attr.height]="imageHeight()"
+      [style.object-position]="imagePosition()"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="container">
+    <div class="hero__content">
+      <h1 class="hero__title">{{ heading() }}</h1>
+
+      @if (highlight()) {
+        <p class="hero__highlight" [class.hero__highlight--italic]="highlightItalic()">{{ highlight() }}</p>
+      }
+      @if (description()) {
+        <p class="hero__description">{{ description() }}</p>
+      }
+      @if (accentBar()) {
+        <span class="hero__bar" aria-hidden="true"></span>
+      }
+      @if (badge()) {
+        <p class="hero__badge">{{ badge() }}</p>
+      }
+    </div>
+  </div>
+
+  @if (signText()) {
+    <div class="hero__sign" aria-hidden="true">
+      <span class="hero__sign-brand">AWR</span>
+      <span class="hero__sign-text">{{ signText() }}</span>
+    </div>
+  }
+  @if (showLogo()) {
+    <div class="hero__logo"><app-brand-logo variant="inline" tone="light" [size]="48" /></div>
+  }
+</section>

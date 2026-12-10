@@ -1,0 +1,16 @@
+<section class="strip" aria-label="Our emergency and community partners">
+  <ul class="container strip__list">
+    @for (partner of partners(); track partner.id) {
+      <li class="partner">
+        <span class="partner__logo" [style.color]="partner.accent">
+          @if (partner.logoUrl) {
+            <img [src]="partner.logoUrl" [alt]="partner.name + ' logo'" />
+          } @else {
+            <app-icon [name]="partner.icon" [size]="34" />
+          }
+        </span>
+        <span class="partner__name">{{ partner.name }}</span>
+      </li>
+    }
+  </ul>
+</section>

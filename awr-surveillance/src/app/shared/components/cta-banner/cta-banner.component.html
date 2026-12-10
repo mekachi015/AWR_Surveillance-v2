@@ -1,0 +1,18 @@
+<section class="banner" [style.background-image]="'url(' + backgroundUrl() + ')'">
+  <div class="container banner__inner" [class.banner__inner--split]="items().length">
+    <p class="banner__tagline" [class.banner__tagline--script]="look() === 'script'">
+      {{ tagline() }}
+    </p>
+
+    @if (items().length) {
+      <ul class="banner__items">
+        @for (item of items(); track item.label) {
+          <li class="banner__item">
+            <app-icon [name]="item.icon" [size]="22" />
+            <span>{{ item.label }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

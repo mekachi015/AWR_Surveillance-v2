@@ -1,0 +1,84 @@
+<app-hero-split
+  heading="AWR Community Surveillance Control Room"
+  highlight="Keeping Randfontein Safe, Together"
+  description="Monitoring, coordinating and supporting the community in partnership with law enforcement and emergency services."
+  badge="A New Company – A Strong Community Partner"
+  [imageUrl]="media.homeHero.src"
+  [imageAlt]="media.homeHero.alt"
+  [imageWidth]="media.homeHero.width"
+  [imageHeight]="media.homeHero.height"
+  [imagePosition]="media.homeHero.position ?? 'center'"
+/>
+
+<app-partner-strip [partners]="partners" />
+
+<section class="mission">
+  <div class="container mission__grid">
+    <div class="mission__text">
+      <app-section-heading title="Our Mission" />
+      <p>
+        AWR Community Surveillance Control Room monitors suspicious activities and incidents, promptly notifying the
+        relevant Security Service Providers and necessary services responsible for the affected areas.
+      </p>
+      <p>
+        We work hand in hand with security companies and law enforcement in Randfontein and surrounding areas, so
+        every incident reaches the right people quickly.
+      </p>
+    </div>
+    <div class="mission__graphic" aria-hidden="true">
+      <app-brand-logo variant="mark" [size]="190" />
+    </div>
+  </div>
+</section>
+
+<section class="floor">
+  <div class="container">
+    <app-section-heading
+      title="Inside the control room"
+      subtitle="Operators watch over the community around the clock, coordinating with security providers and emergency services."
+    />
+    <div class="floor__grid">
+      <app-photo-figure
+        [media]="media.controlRoom"
+        caption="Coordinating with SAPS, Netcare 911 and the municipality"
+        ratio="3 / 2"
+      />
+      <app-photo-figure [media]="media.nightShift" caption="Night shift: operators on duty after dark" ratio="3 / 2" />
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="container about__grid">
+    <div class="about__text">
+      <app-section-heading title="About AWR" tone="dark" />
+      <p>
+        AWR is a new company, registered with PSIRA and B-BBEE, dedicated to community safety. We do not have guards or
+        armed response of our own. Our role is to monitor, communicate and coordinate with the relevant security
+        providers.
+      </p>
+    </div>
+    <app-check-list class="about__capabilities" tone="dark" [items]="capabilities" />
+  </div>
+</section>
+
+<section class="coverage">
+  <div class="container coverage__grid">
+    <div class="coverage__text">
+      <h2 class="coverage__title">
+        <app-icon name="pin" [size]="30" />
+        <span>Coverage Areas</span>
+      </h2>
+      <p class="coverage__intro">AWR Community Surveillance covers the following areas:</p>
+      <app-check-list [items]="coverageNames()" [columns]="2" size="sm" />
+    </div>
+    <app-photo-figure
+      class="coverage__photo"
+      [media]="media.coverage"
+      caption="Control room coverage of Randfontein and surrounding areas"
+      minHeight="16rem"
+    />
+  </div>
+</section>
+
+<app-footer variant="help" tagline="AWR is there to help" />

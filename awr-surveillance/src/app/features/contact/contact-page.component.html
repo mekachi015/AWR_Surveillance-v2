@@ -1,0 +1,113 @@
+<app-hero-split
+  heading="Contact Us"
+  highlight="Let’s work together for a safer community"
+  [highlightItalic]="true"
+  size="compact"
+  [imageUrl]="media.contactHero.src"
+  [imageAlt]="media.contactHero.alt"
+  [imageWidth]="media.contactHero.width"
+  [imageHeight]="media.contactHero.height"
+  [imagePosition]="media.contactHero.position ?? 'center'"
+/>
+
+<section class="contact">
+  <div class="container contact__grid">
+    <div class="contact__details">
+      @for (detail of contactDetails; track detail.id) {
+        <app-info-card [icon]="detail.icon" [title]="detail.title">
+          @for (line of detail.lines; track line) {
+            @if (detail.href) {
+              <p><a class="detail-link" [href]="detail.href">{{ line }}</a></p>
+            } @else {
+              <p>{{ line }}</p>
+            }
+          }
+        </app-info-card>
+      }
+    </div>
+
+    <div class="form-card">
+      <h2 class="form-card__title">Send Us a Message</h2>
+
+      <div class="form-card__status" role="status" aria-live="polite">
+        @if (status() === 'success') {
+          <div class="notice notice--success">
+            <app-icon name="shield-check" [size]="24" />
+            <div>
+              <p class="notice__title">Thank you, {{ lastSubmission()?.name }}. Your message is ready for the AWR team.</p>
+              <p>Reference {{ referenceCode() }}. This is a front-end demo, so nothing was sent to a server.</p>
+              <button class="notice__link" type="button" (click)="sendAnother()">Send another message</button>
+            </div>
+          </div>
+        }
+        @if (status() === 'error') {
+          <div class="notice notice--error">
+            <p class="notice__title">Your message could not be sent. Please try again.</p>
+          </div>
+        }
+      </div>
+
+      @if (status() !== 'success') {
+        <form #formEl [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="form">
+          <div class="field">
+            <label class="visually-hidden" for="name">Your Name</label>
+            <input
+              id="name" type="text" formControlName="name" placeholder="Your Name *" autocomplete="name"
+              [class.is-invalid]="errorFor('name')" [attr.aria-invalid]="!!errorFor('name')"
+              [attr.aria-describedby]="errorFor('name') ? 'name-error' : null"
+            />
+            @if (errorFor('name'); as error) {
+              <p class="field__error" id="name-error">{{ error }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="visually-hidden" for="email">Your Email</label>
+            <input
+              id="email" type="email" formControlName="email" placeholder="Your Email *" autocomplete="email"
+              [class.is-invalid]="errorFor('email')" [attr.aria-invalid]="!!errorFor('email')"
+              [attr.aria-describedby]="errorFor('email') ? 'email-error' : null"
+            />
+            @if (errorFor('email'); as error) {
+              <p class="field__error" id="email-error">{{ error }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="visually-hidden" for="message">Your Message</label>
+            <textarea
+              id="message" rows="5" formControlName="message" placeholder="Your Message *"
+              [class.is-invalid]="errorFor('message')" [attr.aria-invalid]="!!errorFor('message')"
+              [attr.aria-describedby]="errorFor('message') ? 'message-error' : null"
+            ></textarea>
+            @if (errorFor('message'); as error) {
+              <p class="field__error" id="message-error">{{ error }}</p>
+            }
+          </div>
+
+          <button class="btn btn--gold" type="submit" [disabled]="status() === 'submitting'">
+            <app-icon name="send" [size]="20" />
+            {{ status() === 'submitting' ? 'Sending…' : 'Send Message' }}
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="commitment">
+  <div class="container commitment__grid">
+    <div class="commitment__text">
+      <app-section-heading title="Our Commitment" />
+      <p>
+        AWR Community Surveillance Control Room is dedicated to supporting the community, working with law enforcement
+        and security partners, and helping to keep Randfontein safe.
+      </p>
+    </div>
+    <div class="commitment__brand">
+      <app-brand-logo variant="stacked" tone="dark" [size]="84" />
+    </div>
+  </div>
+</section>
+
+<app-footer variant="registration" tagline="AWR is there to help" [items]="registrationItems" />

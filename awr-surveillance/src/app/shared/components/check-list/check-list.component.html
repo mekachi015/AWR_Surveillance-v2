@@ -1,0 +1,13 @@
+<ul
+  class="list"
+  [class.list--dark]="tone() === 'dark'"
+  [class.list--sm]="size() === 'sm'"
+  [style.--cols]="columns()"
+>
+  @for (item of items(); track item) {
+    <li class="list__item">
+      <span class="list__check"><app-icon name="check" [size]="size() === 'sm' ? 12 : 15" /></span>
+      <span>{{ item }}</span>
+    </li>
+  }
+</ul>

@@ -1,0 +1,10 @@
+<article class="tile">
+  <div class="tile__graphic">
+    @if (plateText(); as plate) {
+      <span class="tile__plate" [attr.aria-label]="'Number plate example ' + plate">{{ plate }}</span>
+    } @else {
+      <app-icon [name]="icon()" [size]="44" />
+    }
+  </div>
+  <h3 class="tile__label">{{ label() }}</h3>
+</article>
