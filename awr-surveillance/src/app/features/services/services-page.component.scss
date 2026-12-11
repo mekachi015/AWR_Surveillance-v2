@@ -1,7 +1,9 @@
 :host { display: block; }
 
 .grid-section { padding-block: clamp(2rem, 5vw, 3.5rem); background: var(--surface-100); }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 1.25rem; }
+.grid li { display: flex; min-width: 0; }
+.grid app-icon-tile { width: 100%; height: 100%; }
 
 .process { padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--white); }
 .process__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: stretch; }
