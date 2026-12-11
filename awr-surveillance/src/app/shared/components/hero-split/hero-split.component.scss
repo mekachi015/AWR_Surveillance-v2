@@ -48,7 +48,7 @@
 }
 
 @media (max-width: 600px) {
-  :host(.home-hero) .hero::before {
+  .hero::before {
     background: linear-gradient(180deg, rgba(10, 31, 68, 0.5) 0%, rgba(10, 31, 68, 0.4) 100%);
   }
 }
